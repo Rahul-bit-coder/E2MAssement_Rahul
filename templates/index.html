@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resume &lt;&gt; JD Matcher</title>
+  <style>
+    :root {
+      --bg: #0f172a; --panel: #1e293b; --panel2: #273449; --ink: #e2e8f0;
+      --muted: #94a3b8; --line: #334155; --accent: #6366f1;
+      --green: #22c55e; --green-bg: rgba(34,197,94,.18);
+      --red: #ef4444; --red-bg: rgba(239,68,68,.18);
+      --amber: #f59e0b; --amber-bg: rgba(245,158,11,.18);
+      --blue: #38bdf8; --blue-bg: rgba(56,189,248,.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 80px; }
+    h1 { font-size: 26px; margin: 0 0 4px; }
+    h2 { font-size: 18px; margin: 28px 0 12px; }
+    .sub { color: var(--muted); margin: 0 0 24px; }
+    a { color: var(--blue); }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    label { display: block; font-weight: 600; margin: 0 0 6px; font-size: 13px; }
+    textarea {
+      width: 100%; min-height: 190px; resize: vertical; padding: 12px;
+      background: var(--panel2); color: var(--ink); border: 1px solid var(--line);
+      border-radius: 10px; font: 13px/1.5 ui-monospace, "SF Mono", Menlo, monospace;
+    }
+    .file { margin-top: 8px; font-size: 12px; color: var(--muted); }
+    input[type=file] { color: var(--muted); font-size: 12px; }
+    .btn {
+      margin-top: 18px; background: var(--accent); color: #fff; border: 0;
+      padding: 12px 26px; border-radius: 10px; font-size: 15px; font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .btn.secondary { background: var(--panel2); border: 1px solid var(--line); }
+    .err { background: var(--red-bg); border: 1px solid var(--red); color: #fecaca;
+           padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; }
+    .hint { color: var(--muted); font-size: 12px; }
+
+    /* ---- results ---- */
+    .score-row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+    .gauge { --p: 0; width: 150px; height: 150px; border-radius: 50%; flex: 0 0 auto;
+      background: conic-gradient(var(--gc) calc(var(--p)*1%), var(--panel2) 0);
+      display: grid; place-items: center; position: relative; }
+    .gauge::before { content:""; position:absolute; inset:12px; border-radius:50%; background: var(--panel); }
+    .gauge b { position: relative; font-size: 38px; }
+    .gauge span { position: relative; color: var(--muted); font-size: 12px; }
+    .verdict { font-size: 22px; font-weight: 700; }
+    .verdict small { display:block; color: var(--muted); font-weight: 400; font-size: 13px; margin-top:4px; }
+
+    .bars { margin-top: 6px; }
+    .bar { margin: 10px 0; }
+    .bar .lab { display:flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .bar .track { height: 8px; background: var(--panel2); border-radius: 6px; overflow: hidden; }
+    .bar .fill { height: 100%; background: var(--accent); border-radius: 6px; }
+
+    .pill { display: inline-block; padding: 3px 10px; margin: 3px 4px 3px 0; border-radius: 999px;
+            font-size: 12.5px; border: 1px solid transparent; }
+    .pill.match   { background: var(--green-bg); color: #bbf7d0; border-color: var(--green); }
+    .pill.mmust   { background: var(--red-bg);   color: #fecaca; border-color: var(--red); }
+    .pill.mnice   { background: var(--amber-bg); color: #fde68a; border-color: var(--amber); }
+    .pill.extra   { background: var(--blue-bg);  color: #bae6fd; border-color: var(--blue); }
+    .cat { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin: 12px 0 2px; }
+
+    ul.sugg { padding-left: 18px; margin: 8px 0 0; }
+    ul.sugg li { margin: 8px 0; }
+    .narr { background: var(--panel2); border-left: 3px solid var(--accent);
+            padding: 14px 16px; border-radius: 0 10px 10px 0; }
+
+    .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .doc { background: var(--panel2); border: 1px solid var(--line); border-radius: 10px;
+           padding: 14px; max-height: 340px; overflow: auto; font-size: 13px; line-height: 1.6; }
+    mark.hl { padding: 1px 3px; border-radius: 4px; color: inherit; }
+    mark.match        { background: var(--green-bg); box-shadow: inset 0 0 0 1px var(--green); }
+    mark.missing-must { background: var(--red-bg);   box-shadow: inset 0 0 0 1px var(--red); }
+    mark.missing-nice { background: var(--amber-bg); box-shadow: inset 0 0 0 1px var(--amber); }
+    mark.extra        { background: var(--blue-bg);  box-shadow: inset 0 0 0 1px var(--blue); }
+    .legend { font-size: 12px; color: var(--muted); margin: 6px 0 0; display:flex; gap:16px; flex-wrap:wrap;}
+    .legend b { font-weight: 600; }
+    .dot { display:inline-block; width:10px; height:10px; border-radius:3px; vertical-align:middle; margin-right:5px;}
+    @media (max-width: 760px) { .grid2, .panels { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Resume &lt;&gt; JD Matcher</h1>
+  <p class="sub">Paste or upload a resume and a job description to get a match score, a skill breakdown, and suggestions.
+    <span class="hint">(Text only — paste text or upload a <code>.txt</code>/<code>.md</code> file.)</span>
+  </p>
+
+  {% if error %}<div class="err">{{ error }}</div>{% endif %}
+
+  <form class="card" method="post" action="/analyze" enctype="multipart/form-data">
+    <div class="grid2">
+      <div>
+        <label for="resume_text">Resume</label>
+        <textarea id="resume_text" name="resume_text" placeholder="Paste resume text…">{{ (result.inputs.resume_text if result else resume_text) or '' }}</textarea>
+        <div class="file">…or upload a file: <input type="file" name="resume_file" accept=".txt,.md"></div>
+      </div>
+      <div>
+        <label for="jd_text">Job Description</label>
+        <textarea id="jd_text" name="jd_text" placeholder="Paste job description text…">{{ (result.inputs.jd_text if result else jd_text) or '' }}</textarea>
+        <div class="file">…or upload a file: <input type="file" name="jd_file" accept=".txt,.md"></div>
+      </div>
+    </div>
+    <button class="btn" type="submit">Analyze match</button>
+    <a class="btn secondary" href="/" style="text-decoration:none;">Reset</a>
+  </form>
+
+  {% if result %}
+  {% set g = 'var(--green)' if result.score >= 60 else ('var(--amber)' if result.score >= 40 else 'var(--red)') %}
+  <h2>Match result</h2>
+  <div class="card">
+    <div class="score-row">
+      <div class="gauge" style="--p: {{ result.score }}; --gc: {{ g }};">
+        <b>{{ result.score }}</b><span>/ 100</span>
+      </div>
+      <div>
+        <div class="verdict">{{ result.verdict }}
+          <small>Weighted blend of must-have coverage, nice-to-have coverage, semantic similarity &amp; skill overlap.</small>
+        </div>
+        <div class="bars">
+          {% for name, c in result.components.items() %}
+          <div class="bar">
+            <div class="lab"><span>{{ name.replace('_',' ')|title }} <span class="hint">(weight {{ (c.weight*100)|round|int }}%)</span></span><span>{{ c.percent }}%</span></div>
+            <div class="track"><div class="fill" style="width: {{ c.percent }}%"></div></div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Narrative explanation</h2>
+  <div class="card"><div class="narr">{{ result.explanation.narrative | mdbold }}</div></div>
+
+  <h2>Skill breakdown</h2>
+  <div class="card">
+    <div class="grid2">
+      <div>
+        <div class="cat" style="color:var(--green)">✓ Matched skills ({{ result.matched|length }})</div>
+        {% for cat, skills in result.explanation.matched_by_category.items() %}
+          <div class="cat">{{ cat }}</div>
+          {% for s in skills %}<span class="pill match">{{ s }}</span>{% endfor %}
+        {% else %}<p class="hint">No overlapping skills found.</p>{% endfor %}
+      </div>
+      <div>
+        <div class="cat" style="color:var(--red)">✗ Missing must-have ({{ result.missing_must|length }})</div>
+        {% for cat, skills in result.explanation.missing_must_by_category.items() %}
+          <div class="cat">{{ cat }}</div>
+          {% for s in skills %}<span class="pill mmust">{{ s }}</span>{% endfor %}
+        {% else %}<p class="hint">None — all required skills are covered. 🎉</p>{% endfor %}
+
+        {% if result.missing_nice %}
+        <div class="cat" style="color:var(--amber); margin-top:16px">△ Missing nice-to-have ({{ result.missing_nice|length }})</div>
+        {% for cat, skills in result.explanation.missing_nice_by_category.items() %}
+          {% for s in skills %}<span class="pill mnice">{{ s }}</span>{% endfor %}
+        {% endfor %}
+        {% endif %}
+
+        {% if result.extra %}
+        <div class="cat" style="color:var(--blue); margin-top:16px">+ Extra skills you have ({{ result.extra|length }})</div>
+        {% for s in result.extra %}<span class="pill extra">{{ s }}</span>{% endfor %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <h2>Suggestions for improvement</h2>
+  <div class="card">
+    <ul class="sugg">
+      {% for s in result.explanation.suggestions %}<li>{{ s | mdbold }}</li>{% endfor %}
+    </ul>
+  </div>
+
+  <h2>Highlighted documents</h2>
+  <div class="legend card" style="padding:10px 16px; margin-bottom:12px;">
+    <span><span class="dot" style="background:var(--green)"></span>Matched</span>
+    <span><span class="dot" style="background:var(--red)"></span>Missing (required)</span>
+    <span><span class="dot" style="background:var(--amber)"></span>Missing (preferred)</span>
+    <span><span class="dot" style="background:var(--blue)"></span>Extra (resume only)</span>
+  </div>
+  <div class="panels">
+    <div>
+      <div class="cat">Resume</div>
+      <div class="doc">{{ result.highlight.resume | safe }}</div>
+    </div>
+    <div>
+      <div class="cat">Job description</div>
+      <div class="doc">{{ result.highlight.jd | safe }}</div>
+    </div>
+  </div>
+  {% endif %}
+</div>
+</body>
+</html>

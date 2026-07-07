@@ -1,0 +1,42 @@
+Rahul Prajapati — Computer Engineer
+rp2002121@gmail.com | linkedin/Rahul Prajapati | github/Rahul-bit-coder | +91-6359838766
+
+Education
+Dhirubhai Ambani University (MTech) 2024-2026, CPI 7.82/10, Gandhinagar
+Government Engineering College, Gandhinagar (BTech) 2020-2024, CPI 8.41/10
+
+Experience
+DevOps Engineer Intern — Tata Consultancy Services (TCS), Jan 2024 – May 2024
+- Collaborated with the DevOps team to understand the full software delivery lifecycle in an enterprise environment.
+- Assisted senior engineers in writing and debugging automation scripts for deployment and environment setup.
+- Supported internal teams by researching issues, providing quick solutions, and documenting common DevOps tasks.
+- Gained hands-on exposure to CI/CD pipelines, version control (Git), shell scripting, and build automation tools.
+- Worked on test and dummy pipelines to understand containerization and cloud-native integration processes.
+
+Projects
+GitOps-Based DevOps Project | GitHub Actions, Terraform, AWS, Docker, Kubernetes
+- Implemented GitOps-based CI/CD with separate repos for IaC and app deployment.
+- Automated infra provisioning on AWS using Terraform and GitHub Actions.
+- Containerized the app with Docker and deployed on Kubernetes in an AWS VPC.
+
+Presentation Attack Detection using SNNs for Edge Devices | dlib, OpenCV, snnTorch, Edge Deployment
+- Face anti-spoofing pipeline using dlib/OpenCV and FFT-based green-channel features.
+- Rate-encoded spike trains training an SNN (snntorch) optimized for edge deployment.
+
+Build a DevOps Team using AI Agents | Python, Docker, GitHub Actions, Claude AI, LLMs
+- Built a team of collaborating AI agents using Claude AI and other LLMs to automate DevOps workflows: CI/CD pipeline generation, AI-powered code reviews, build success prediction, and infrastructure management.
+- Integrated with Docker and GitHub Actions for real-time orchestration and natural language-driven DevOps operations.
+- Designed multi-agent communication and task delegation workflows.
+
+Technical Skills
+Languages: Java, Python, Bash Scripting
+Developer Tools: Git, GitHub, GitLab, VS Code, IntelliJ, Jupyter Notebook, Kaggle
+Cloud & DevOps: Docker, Linux, Kubernetes, AWS, Terraform, GitHub Actions, GitLab CI/CD
+Computer Science Concepts: OOP, DBMS (MySQL), DSA, CN, REST APIs, Deep Learning, NLP, LLMs, Prompt Engineering, RAG, AI Agents
+Soft Skills: Team Collaboration, Problem Solving, Communication, Time Management
+
+Achievements
+- Automated multitasking processes during internship using Python, reducing execution time by 82%.
+- Global Rank 854 in TCS CodeVita Season 12.
+- Solved 300+ LeetCode problems.
+- Completed DevOps: Beginner to Advanced (54 hrs) on Udemy.

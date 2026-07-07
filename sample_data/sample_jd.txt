@@ -1,0 +1,21 @@
+Senior Backend Engineer — Payments Team
+
+About the role
+We are looking for a backend engineer to help build our payments platform. You
+will design APIs, scale services, and mentor junior engineers.
+
+Requirements (must have)
+- Strong, proven experience with Python (at least 4 years).
+- Hands-on experience building REST APIs with Django.
+- Solid knowledge of PostgreSQL and relational database design.
+- Experience deploying services with Docker on AWS.
+- Experience with CI/CD and Git-based workflows.
+
+Nice to have
+- Familiarity with Kubernetes.
+- Exposure to Go for high-throughput services.
+- Experience with Kafka or other event streaming.
+- GraphQL API design is a plus.
+
+What we offer
+- Competitive salary and strong engineering culture.

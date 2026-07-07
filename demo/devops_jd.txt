@@ -1,0 +1,24 @@
+Job Title: DevOps Engineer (AI-Enabled), Entry Level
+Location: Gandhinagar, Gujarat (Hybrid)
+
+About the Role
+We are hiring a DevOps Engineer to build and automate our CI/CD pipelines,
+cloud infrastructure and container platforms, with room to explore how LLMs and
+AI agents can automate operational workflows.
+
+Requirements (must have):
+- Strong programming in Python and Bash scripting.
+- Hands-on experience with CI/CD pipelines using GitHub Actions.
+- Proficient with Docker and Linux.
+- Solid understanding of Git and version control.
+- Good grasp of Data Structures, Algorithms and REST APIs.
+
+Nice to have:
+- Familiarity with Kubernetes, AWS and Terraform.
+- Exposure to GitOps workflows and Infrastructure as Code.
+- Applied AI skills: Prompt Engineering, RAG, AI Agents, LLMs.
+- Experience with Deep Learning or NLP is a plus.
+
+What Success Looks Like:
+- Own and improve a CI/CD pipeline and cut deployment time.
+- Ship a Terraform-managed module and a containerized service to Kubernetes.

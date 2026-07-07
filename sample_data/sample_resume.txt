@@ -1,0 +1,25 @@
+Jane Doe
+Senior Backend Engineer
+
+SUMMARY
+Backend engineer with 6 years of experience building and scaling web services.
+Strong in Python and distributed systems, with a focus on clean, tested code.
+
+EXPERIENCE
+Acme Corp — Senior Software Engineer (2021–present)
+- Designed and built REST APIs in Python using Django and FastAPI.
+- Migrated a monolith to microservices deployed on AWS with Docker and Kubernetes.
+- Owned PostgreSQL schema design and query optimization; added Redis caching.
+- Set up CI/CD pipelines with GitHub Actions; wrote unit tests (pytest, TDD).
+
+Globex — Software Engineer (2018–2021)
+- Built internal tools with Flask and PostgreSQL.
+- Wrote data pipelines and did data analysis with Pandas and NumPy.
+- Collaborated closely with product; strong communication and teamwork.
+
+SKILLS
+Python, SQL, Django, FastAPI, Flask, PostgreSQL, Redis, Docker, Kubernetes,
+AWS, Git, REST APIs, microservices, unit testing, problem solving.
+
+EDUCATION
+B.S. Computer Science

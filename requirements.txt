@@ -1,0 +1,5 @@
+# Core web app
+Flask>=2.0
+
+# Testing
+pytest>=7.0
